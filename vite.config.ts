@@ -1,3 +1,8 @@
+export default defineConfig({
+  plugins: [react()],
+  base: '/Portifolio.oficial/',
+})
+
 import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import fs from 'node:fs'
 import path from 'node:path'
