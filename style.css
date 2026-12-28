@@ -1,27 +1,27 @@
 @font-face {
   font-family: "Source Serif Pro";
-  src: url("./fonts/source-serif-regular.ttf") format("truetype");
+  src: url("./img/source-serif-regular.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Source Serif Pro";
-  src: url("./fonts/source-serif-semibold.ttf") format("truetype");
+  src: url("./img/source-serif-semibold.ttf") format("truetype");
   font-weight: 600;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Source Serif Pro";
-  src: url("./fonts/source-serif-bold.ttf") format("truetype");
+  src: url("./img/source-serif-bold.ttf") format("truetype");
   font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
   font-family: Modak;
-  src: url("./fonts/modak.ttf") format("truetype");
+  src: url("./img/modak.ttf") format("truetype");
   font-display: swap;
 }
 

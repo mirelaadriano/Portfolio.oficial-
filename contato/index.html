@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <!-- figma:head-start -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Contato | Mirela Adriano</title>
+    <link rel="icon" href="../img/favicon.png" />
+    <link rel="stylesheet" href="../style.css" />
+    <script defer src="../script.js"></script>
+    <!-- figma:head-end -->
+  </head>
+  <body>
+    <!-- figma:body-start -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html" aria-label="Mirela Adriano — Início">
+          <span class="brand-mark"><img src="../img/logo.png" alt="" /><img src="../img/logo.png" alt="" /></span>
+          Mirela Adriano
+        </a>
+        <nav class="site-nav" aria-label="Navegação principal">
+          <a href="../index.html">Início</a>
+          <a href="../sobre-mim/index.html">Sobre mim</a>
+          <a href="../habilidades/index.html">Habilidades</a>
+          <a href="./index.html" aria-current="page">Contato</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container page">
+      <div class="split split-contact">
+        <section class="intro">
+          <p class="eyebrow">Vamos conversar?</p>
+          <h1 class="display accent">CONTATO</h1>
+          <p class="copy">Me envie uma mensagem! Ficarei feliz em conversar sobres projetos, oportunidades ou qualquer assunto envolvendo tecnologia</p>
+          <div class="social">
+            <h2>Me acompanhe nas redes:</h2>
+            <ul class="social-icons" aria-label="Redes sociais">
+              <li><img src="../img/gmail.png" alt="Gmail" /></li>
+              <li><img src="../img/linkedin.png" alt="LinkedIn" /></li>
+              <li><img src="../img/github-contato.png" alt="GitHub" /></li>
+            </ul>
+          </div>
+        </section>
+        <section class="card contact-card">
+          <h2 id="titulo-mensagem">Envie uma mensagem</h2>
+          <form class="contact-form" id="form-contato" method="post" aria-labelledby="titulo-mensagem">
+            <label class="field">
+              <span>Seu nome</span>
+              <span class="field-input">
+                <img src="../img/campo-nome.png" alt="" />
+                <input name="name" type="text" autocomplete="name" placeholder="Seu nome" required />
+              </span>
+            </label>
+            <label class="field">
+              <span>Seu email</span>
+              <span class="field-input">
+                <img src="../img/campo-email.png" alt="" />
+                <input name="email" type="email" autocomplete="email" placeholder="Seu email" required />
+              </span>
+            </label>
+            <label class="field field-wide">
+              <span>Assunto</span>
+              <span class="field-input">
+                <img src="../img/campo-assunto.png" alt="" />
+                <input name="subject" type="text" placeholder="Assunto" required />
+              </span>
+            </label>
+            <label class="field field-wide">
+              <span>Mensagem</span>
+              <span class="field-input">
+                <img src="../img/campo-mensagem.png" alt="" />
+                <textarea name="message" rows="4" placeholder="Sua mensagem..." required></textarea>
+              </span>
+            </label>
+            <button class="button field-wide" type="submit" aria-describedby="contato-status" disabled>Copiar mensagem</button>
+            <p class="field-wide contact-status" id="contato-status" role="status">A mensagem não é enviada nem armazenada pelo site.</p>
+            <noscript><p class="field-wide">Ative o JavaScript para usar o botão de copiar.</p></noscript>
+          </form>
+        </section>
+      </div>
+      <p class="thanks">Obrigada por visitar meu portifolio!</p>
+    </main>
+    <!-- figma:body-end -->
+  </body>
+</html>
