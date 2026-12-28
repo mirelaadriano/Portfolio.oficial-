@@ -1,6 +1,6 @@
 export default defineConfig({
   plugins: [react()],
-  base: '/Portifolio.oficial/',
+  base: '/Portifolio.oficial-/',
 })
 
 import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
   const emitSourcemaps = mode === 'development'
 
   return {
-    base: '/Portifolio.oficial/',
+  base: '/Portifolio.oficial-/',
     build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,
