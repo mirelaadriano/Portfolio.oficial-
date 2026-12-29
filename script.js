@@ -1,4 +1,4 @@
-// Mostra um texto alternativo quando uma imagem não carrega.
+
 for (const image of document.images) {
   const showFallback = () => {
     if (!image.alt) {
@@ -16,25 +16,50 @@ for (const image of document.images) {
   else image.addEventListener('error', showFallback, { once: true });
 }
 
-// Ativa o botão de copiar somente na página de contato.
+// Envio do formulário pelo EmailJS.
 const contactForm = document.querySelector('#form-contato');
 
 if (contactForm) {
   const status = contactForm.querySelector('#contato-status');
-  const copyButton = contactForm.querySelector('button[type="submit"]');
+  const sendButton = contactForm.querySelector('button[type="submit"]');
+
+  // Inicializa o EmailJS
+  emailjs.init({
+    publicKey: 'c2kY7mZITGwiF7qpo'
+  });
 
   contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+
+    sendButton.disabled = true;
+    sendButton.textContent = 'Enviando...';
+    status.textContent = 'Enviando sua mensagem...';
+
     const fields = new FormData(contactForm);
-    const message = `${fields.get('name')} <${fields.get('email')}>\nAssunto: ${fields.get('subject')}\n\n${fields.get('message')}`;
+
+    const templateParams = {
+      from_name: fields.get('name'),
+      reply_to: fields.get('email'),
+      subject: fields.get('subject'),
+      message: fields.get('message')
+    };
 
     try {
-      await navigator.clipboard.writeText(message);
-      status.textContent = 'Mensagem copiada. O site não envia mensagens diretamente.';
-    } catch {
-      status.textContent = 'Não foi possível copiar. Sua mensagem continua no formulário.';
+      await emailjs.send(
+        'service_ewk9t8o',
+        'template_n4qslmr',
+        templateParams
+      );
+
+      status.textContent = 'Mensagem enviada com sucesso! Obrigada pelo contato. 💙';
+      contactForm.reset();
+
+    } catch (error) {
+      console.error('Erro ao enviar:', error);
+      status.textContent = 'Não foi possível enviar sua mensagem. Tente novamente.';
+    } finally {
+      sendButton.disabled = false;
+      sendButton.textContent = 'Enviar mensagem';
     }
   });
-
-  copyButton.disabled = false;
 }

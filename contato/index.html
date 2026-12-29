@@ -82,14 +82,20 @@
                 <textarea name="message" rows="4" placeholder="Sua mensagem..." required></textarea>
               </span>
             </label>
-            <button class="button field-wide" type="submit" aria-describedby="contato-status" disabled>Copiar mensagem</button>
-            <p class="field-wide contact-status" id="contato-status" role="status">A mensagem não é enviada nem armazenada pelo site.</p>
-            <noscript><p class="field-wide">Ative o JavaScript para usar o botão de copiar.</p></noscript>
+            <button class="button field-wide" type="submit" aria-describedby="contato-status">
+              Enviar mensagem
+          </button>
+            <p class="field-wide contact-status" id="contato-status" role="status" aria-live="polite">
+               Preencha os campos para entrar em contato.
+            </p>
           </form>
         </section>
       </div>
       <p class="thanks">Obrigada por visitar meu portifolio!</p>
     </main>
     <!-- figma:body-end -->
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="../js/seu-arquivo.js"></script>
   </body>
 </html>
