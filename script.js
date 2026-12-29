@@ -1,4 +1,5 @@
 
+// Verifica imagens quebradas e exibe um fallback.
 for (const image of document.images) {
   const showFallback = () => {
     if (!image.alt) {
@@ -12,8 +13,11 @@ for (const image of document.images) {
     image.replaceWith(fallback);
   };
 
-  if (image.complete && image.naturalWidth === 0) showFallback();
-  else image.addEventListener('error', showFallback, { once: true });
+  if (image.complete && image.naturalWidth === 0) {
+    showFallback();
+  } else {
+    image.addEventListener('error', showFallback, { once: true });
+  }
 }
 
 // Envio do formulário pelo EmailJS.
@@ -23,26 +27,40 @@ if (contactForm) {
   const status = contactForm.querySelector('#contato-status');
   const sendButton = contactForm.querySelector('button[type="submit"]');
 
+  // Verifica se a biblioteca EmailJS foi carregada.
+  if (typeof emailjs === 'undefined') {
+    status.textContent = 'Erro ao carregar o serviço de envio. Atualize a página.';
+  } else {
+
+
   // Inicializa o EmailJS
   emailjs.init({
     publicKey: 'c2kY7mZITGwiF7qpo'
   });
 
-  contactForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
+ contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
 
-    sendButton.disabled = true;
-    sendButton.textContent = 'Enviando...';
-    status.textContent = 'Enviando sua mensagem...';
+      // Impede envio de campos vazios.
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
 
-    const fields = new FormData(contactForm);
+      sendButton.disabled = true;
+      sendButton.textContent = 'Enviando...';
+      status.textContent = 'Enviando sua mensagem...';
 
-    const templateParams = {
-      from_name: fields.get('name'),
-      reply_to: fields.get('email'),
-      subject: fields.get('subject'),
-      message: fields.get('message')
-    };
+      const fields = new FormData(contactForm);
+
+      // Dados enviados ao template do EmailJS.
+      const templateParams = {
+        from_name: fields.get('name'),
+        reply_to: fields.get('email'),
+        subject: fields.get('subject'),
+        message: fields.get('message')
+      };
+
 
     try {
       await emailjs.send(
@@ -51,15 +69,20 @@ if (contactForm) {
         templateParams
       );
 
-      status.textContent = 'Mensagem enviada com sucesso! Obrigada pelo contato. 💙';
-      contactForm.reset();
 
-    } catch (error) {
-      console.error('Erro ao enviar:', error);
-      status.textContent = 'Não foi possível enviar sua mensagem. Tente novamente.';
-    } finally {
-      sendButton.disabled = false;
-      sendButton.textContent = 'Enviar mensagem';
-    }
-  });
+
+      status.textContent = 'Mensagem enviada com sucesso! Obrigada pelo contato. 💙';
+
+        contactForm.reset();
+
+      } catch (error) {
+        console.error('Erro ao enviar mensagem:', error);
+
+        status.textContent = 'Não foi possível enviar sua mensagem. Tente novamente.';
+      } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = 'Enviar mensagem';
+      }
+    });
+  }
 }
