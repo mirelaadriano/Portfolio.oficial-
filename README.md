@@ -10,6 +10,7 @@ Este portfólio reúne alguns dos meus projetos, experiências e aprendizados, r
 
 **Estou em constante aprendizado e aberta a oportunidades que me permitam crescer, colaborar e transformar ideias em soluções digitais.**
 
-# NAVEGAÇÃO
+
+# VISUALIZAÇÃO DA PÁGINA 
 
 Caso queira navegar pelo meu Portifólio entre no link: https://mirelaadriano.github.io/Portifolio.oficial-/
