@@ -13,4 +13,4 @@ Este portfólio reúne alguns dos meus projetos, experiências e aprendizados, r
 
 # VISUALIZAÇÃO DA PÁGINA 
 
-Caso queira navegar pelo meu Portifólio entre no link: https://mirelaadriano.github.io/Portifolio.oficial-/
+Caso queira navegar pelo meu Portifólio entre no link:  https://mirelaadriano.github.io/Portfolio.oficial-/
